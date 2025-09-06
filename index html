@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MoodPalette - Color Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f3f3f3;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .palette {
+      display: flex;
+      margin-top: 30px;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .color-box {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .color-box:hover {
+      opacity: 0.8;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 MoodPalette</h1>
+    <p>Generate color palettes based on your mood</p>
+  </header>
+
+  <div class="container">
+    <label for="mood">Choose your mood:</label>
+    <select id="mood">
+      <option value="happy">😊 Happy</option>
+      <option value="calm">🧘 Calm</option>
+      <option value="energetic">⚡ Energetic</option>
+      <option value="sad">😢 Sad</option>
+    </select>
+    <button onclick="generatePalette()">Generate</button>
+
+    <div class="palette" id="palette"></div>
+  </div>
+
+  <footer>Made with ❤️ for creatives</footer>
+
+  <script>
+    const palettes = {
+      happy: ['#FFD700', '#FFB347', '#FFFACD', '#FF69B4', '#FFA07A'],
+      calm: ['#A2D5F2', '#B3E5FC', '#E0F7FA', '#C8E6C9', '#B2DFDB'],
+      energetic: ['#FF4500', '#FF6347', '#FF0000', '#FFD700', '#FF1493'],
+      sad: ['#708090', '#778899', '#B0C4DE', '#4682B4', '#6A5ACD']
+    };
+
+    function generatePalette() {
+      const mood = document.getElementById('mood').value;
+      const colors = palettes[mood];
+      const paletteDiv = document.getElementById('palette');
+      paletteDiv.innerHTML = '';
+
+      colors.forEach(color => {
+        const box = document.createElement('div');
+        box.className = 'color-box';
+        box.style.backgroundColor = color;
+        box.textContent = color;
+        box.onclick = () => {
+          navigator.clipboard.writeText(color);
+          box.textContent = 'Copied!';
+          setTimeout(() => box.textContent = color, 1000);
+        };
+        paletteDiv.appendChild(box);
+      });
+    }
+  </script>
+</body>
+</html>
